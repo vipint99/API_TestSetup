@@ -1,0 +1,1017 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 5,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 17,
+      "panels": [],
+      "title": "Locust",
+      "type": "row"
+    },
+    {
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "id": 7,
+      "libraryPanel": {
+        "name": "Locust hits",
+        "uid": "baf32d77-54c1-4790-8101-dfa90de4d40a"
+      },
+      "title": "Locust - Req/sec"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "id": 28,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "avg(locust_requests_avg_response_time{ name=\"AddBeneficiary\"})",
+          "instant": true,
+          "legendFormat": "AddBeneficiary",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "expr": "avg(locust_requests_avg_response_time{ name=\"AddBeneficiary_REV\"})",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "AddBeneficiary_REV",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Locust-Avg Res Time",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "id": 16,
+      "panels": [],
+      "title": "Quarkus",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "id": 26,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "disableTextWrap": false,
+          "editorMode": "code",
+          "expr": "system_cpu_usage{job=~\"ESB_SER|ESB_SER-REV\"}\n",
+          "fullMetaSearch": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "range": true,
+          "refId": "A",
+          "useBackend": false
+        }
+      ],
+      "title": "Quarkus-CPU ",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "MB",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": [
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "ESB_SER",
+                  "ESB_SER-REV"
+                ],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "id": 31,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "expr": "jvm_memory_used_bytes{job=~\"ESB_SER|ESB_SER-REV\",id=\"G1 Eden Space\"}/(1024*1024)",
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "JVM-G1 Eden Space",
+      "transformations": [],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "MB",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": [
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "ESB_SER",
+                  "ESB_SER-REV"
+                ],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "id": 22,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "expr": "jvm_memory_used_bytes{id=\"G1 Old Gen\",job=~\"ESB_SER|ESB_SER-REV\"}/(1024*1024)",
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "JVM- G1 Old Gen",
+      "transformations": [],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "MB",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": [
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}"
+                ],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "id": 25,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "expr": "jvm_memory_used_bytes{job=~\"ESB_SER|ESB_SER-REV\",id=\"G1 Survivor Space\"}/(1024*1024)",
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "JVM- G1 Survivor Space",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "K (x1000)",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 25
+      },
+      "id": 32,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "expr": "jvm_classes_loaded_classes{job=~\"ESB_SER|ESB_SER-REV\"}/(1000)",
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "JVM-Classes Loaded",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "MB",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": [
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Eden Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Old Gen\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"heap\", id=\"G1 Survivor Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"Compressed Class Space\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8095\", job=\"ESB_SER-REV\"}",
+                  "{__name__=\"jvm_memory_max_bytes\", area=\"nonheap\", id=\"CodeCache\", instance=\"192.168.122.1:8090\", job=\"ESB_SER\"}",
+                  "ESB_SER",
+                  "ESB_SER-REV"
+                ],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 25
+      },
+      "id": 27,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dec4f918-41ba-4e55-b358-0bad505ea523"
+          },
+          "editorMode": "code",
+          "expr": "jvm_memory_used_bytes{job=~\"ESB_SER|ESB_SER-REV\",id=\"Metaspace\"}/(1024*1024)",
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "JVM- Metaspace",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 33
+      },
+      "id": 29,
+      "panels": [
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 51
+          },
+          "id": 13,
+          "libraryPanel": {
+            "name": "QuarkusTotal number of requests",
+            "uid": "dc129a35-9390-4ae7-840a-7c6bf6476559"
+          },
+          "title": "Camel Routes Stats"
+        }
+      ],
+      "title": "Quarkus-Camel",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "id": 30,
+      "panels": [
+        {
+          "gridPos": {
+            "h": 6,
+            "w": 3,
+            "x": 0,
+            "y": 36
+          },
+          "id": 5,
+          "libraryPanel": {
+            "name": "Fails",
+            "uid": "c70b2674-59af-4321-8624-009952a1360c"
+          },
+          "title": "Fails"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 11,
+            "x": 3,
+            "y": 36
+          },
+          "id": 11,
+          "libraryPanel": {
+            "name": "QuarkusThreads",
+            "uid": "ed11de3c-305b-41f9-8e7b-af6c4c891bbd"
+          },
+          "title": "Threads"
+        }
+      ],
+      "title": "Others",
+      "type": "row"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "Prometheus-1",
+          "value": "dec4f918-41ba-4e55-b358-0bad505ea523"
+        },
+        "hide": 2,
+        "includeAll": false,
+        "label": "DS_PROMETHEUS",
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "Prometheus-1",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "Prometheus-1",
+          "value": "dec4f918-41ba-4e55-b358-0bad505ea523"
+        },
+        "hide": 2,
+        "includeAll": false,
+        "label": "DS_PROMETHEUS_HAT",
+        "multi": false,
+        "name": "DS_PROMETHEUS_HAT",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "Prometheus-1",
+        "skipUrlSync": false,
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "MyQuarkusTest",
+  "uid": "f250edeb-8aac-4374-995f-b97fe8fe21ac",
+  "version": 30,
+  "weekStart": ""
+}

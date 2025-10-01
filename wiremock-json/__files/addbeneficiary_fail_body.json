@@ -1,0 +1,21 @@
+{
+  "returnCode": "2",
+  "responseBitMap": "10001000010010",
+  "authResponse": {
+    "returnCode": "2",
+    "responseMessage": "Aadhaar Authentication Failed"
+  },
+  "CreateCustomerBit": null,
+  "createAccount": null,
+  "PGNResponse": null,
+  "updateCustomer": null,
+  "updateAccountResponse": null,
+  "manageAccountRelationship": null,
+  "transferPGKAccountno": null,
+  "FpDetailsResponse": null,
+  "resDMSDetails": 0,
+  "AddExternalAccountResponse": null,
+  "CreateWasaAccountResponse": null,
+  "TransactionResponse": null,
+  "SetCardLimitResponse": null
+}

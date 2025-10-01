@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/esb/transaction/beneficiaries/add"
+  },
+  "response": { 
+	  "status": 200,
+	  "bodyFileName": "addbeneficiary_success_body.json"
+}
+}

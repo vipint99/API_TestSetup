@@ -1,0 +1,37 @@
+{
+    "target_service": "AddBeneficiary_REV",
+    "target_url": "http://192.168.122.1:8095/esb/transaction/beneficiaries/add",
+    "headers": {
+
+        "Content-Type": "application/json"
+    },
+    "data": {
+        "CustomerAuth": {
+        "Auth_id": "0",
+        "MobileNo": "9413363506",
+        "Otp": {},
+        "Fp_Auth": {},
+        "Aadhaar": {}
+        },
+        "AddBeneficiary": {
+        "appId": "FINOMER",
+        "customerNumber": "155253577",
+        "beneficiaryType": "2",
+        "nickName": "",
+        "beneficiaryAccount": "20334866468",
+        "beneficiaryAccountType": "10",
+        "beneficiaryName": "Shivraj ..",
+        "beneficiaryBankIfsc": "",
+        "beneficiaryAddress1": "",
+        "beneficiaryZip": "",
+        "beneficiaryEmailId": "",
+        "beneficiaryBankMicr": "",
+        "beneficiaryMobileNumber": "8003513560",
+        "beneficiaryMaxLimit": "",
+        "beneficiaryBankCity": "",
+        "beneficiaryBankBranch": "",
+        "beneficiaryState": "",
+        "beneficiaryCity": ""
+        }
+    }
+}

@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s  # Frequency of metric scraping
+
+scrape_configs:
+  - job_name: 'locust'
+    static_configs:
+      #- targets: ['localhost:9090','192.168.122.1:9646']
+      - targets: ['locust_exporter:9646']
+  - job_name:  'ESB_SER'
+    static_configs:
+      - targets: ['192.168.122.1:8090']
+        #metrics_path: /q/metrics
+    metrics_path: /kit_acknowledgement_status/metrics
+  - job_name:  'ESB_SER-REV'
+    static_configs:
+      - targets: ['192.168.122.1:8095']
+        #metrics_path: /q/metrics
+    metrics_path: /kit_acknowledgement_status/metrics

@@ -1,0 +1,99 @@
+version: '3.8'
+networks:
+  loadtesting:
+    driver: bridge 
+    ipam:
+      config:
+        - subnet: 10.80.0.0/24
+          gateway: 10.80.0.1
+
+services:
+##########  PROMETHEUS + GRAFANA #########################
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - loadtesting
+
+        #restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:10.2.2
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:     # user : admin/keen@123
+      - GF_SECURITY_ADMIN_PASSWORD=keen@123
+    volumes:
+      - ./grafana-storage:/var/lib/grafana
+    networks:
+      - loadtesting
+    
+    #restart: unless-stopped
+    ##########  PROMETHEUS + GRAFANA  END #########################
+
+## LOCUST MASTER and WORKER
+  master:
+      image: locustio/locust:master
+      ports:
+       - "8089:8089"
+      volumes:
+        - ./locustfiles:/mnt/locust/locustfiles
+      networks:
+      - loadtesting
+      command: -f /mnt/locust/locustfiles/ --master -H http://master:8089
+        
+    
+  worker:
+      image: locustio/locust:master
+      volumes:
+        - ./locustfiles:/mnt/locust/locustfiles
+      networks:
+      - loadtesting
+      command:  -f /mnt/locust/locustfiles/ --worker --master-host master
+      deploy:
+        replicas: 2
+  #https://github.com/ContainerSolutions/locust_exporter           
+  locust_exporter:
+      image: containersol/locust_exporter 
+      ports:
+       - "9646:9646"
+      networks:
+      - loadtesting
+      command: --locust.uri http://master:8089 # --web.listen-address http://localhost:9646 
+
+#################  LOCUST END ###############################
+
+############################ Wire Mock ######################
+  wiremock1:
+      image: "wiremock/wiremock:latest"
+      container_name: my_wiremock1
+      ports:
+        - "8085:8080"
+        - "8443:8443"
+      networks:
+      - loadtesting
+      volumes:
+       # - ./extensions:/var/wiremock/extensions
+        - ./wiremock-json/__files:/home/wiremock/__files
+        - ./wiremock-json/mappings:/home/wiremock/mappings
+      entrypoint: ["/docker-entrypoint.sh", "--global-response-templating", "--disable-gzip"]
+  wiremock2:
+      image: "wiremock/wiremock:latest"
+      container_name: my_wiremock2
+      ports:
+        - "8086:8080"
+        - "8453:8443"
+      networks:
+      - loadtesting
+      volumes:
+       # - ./extensions:/var/wiremock/extensions
+        - ./wiremock-json/__files:/home/wiremock/__files
+        - ./wiremock-json/mappings:/home/wiremock/mappings
+      entrypoint: ["/docker-entrypoint.sh", "--global-response-templating", "--disable-gzip"]
+      # entrypoint: ["/docker-entrypoint.sh", "--global-response-templating", "--disable-gzip", "--verbose"]
+############################### WireMock ##############################
